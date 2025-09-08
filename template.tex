@@ -1,0 +1,223 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{Madrid} 
+
+% ---- REQUIRED PACKAGES (comment them if not used) ---- 
+\usepackage[utf8]{inputenc} % For UTF-8 encoding
+\usepackage{makecell} % For line breaks in table cells
+\usepackage{textpos} % For absolute positioning of the logo
+\usepackage{hyperref} % For hyperlinks
+\usepackage{xcolor}   % Color definitions
+\usepackage{amsmath} % For advanced math typesetting
+
+\usepackage{tikz} % For drawing shapes and diagrams
+\usepackage{algorithm} % For algorithms
+\usepackage{algorithmic} % For algorithms
+\usepackage{fontawesome} % For icons
+\usepackage{attachfile2} % For attaching files
+
+\usepackage{comment} % For commenting out large sections
+\usepackage{array} % For extended column definitions in tables
+\usepackage{colortbl} % For coloring table rows
+\usepackage{amssymb} % For additional math symbols
+\usepackage{textcomp} % For additional text symbols
+\usepackage{xfrac} % for nice fractions
+
+% ---- DEFINITIONS ----
+\definecolor{lightblue}{rgb}{0.6, 0.8, 1.0}
+
+% Custom styles for itemize levels
+\setbeamertemplate{itemize item}[circle]
+\setbeamertemplate{itemize subitem}[square]
+\setbeamertemplate{itemize subsubitem}[triangle]
+
+
+% ---- TITLE PAGE ----
+\title[Presenation]{TEMPLATE Presentation}
+\subtitle{To copy for any presentation...}  % Can be omitted
+\author[Course Name]{Narcís Palomeras}      % I use these field not for its original purpose
+\date{Universitat de Girona}                % I use these field not for its original purpose
+\setbeamertemplate{blocks}[rounded][shadow=false]
+
+% ---- BEGIN DOCUMENT ----
+\begin{document}
+\frame{\maketitle} % Automatic titlepage with VUB logo.
+
+% where to put tables of contents
+\begin{frame}
+    \frametitle{Table of Contents}
+    \tableofcontents
+\end{frame}
+
+\AtBeginSection[]
+{
+    \begin{frame}<beamer>
+        \frametitle{Outline}
+        \tableofcontents[currentsection]
+    \end{frame}
+}
+
+\AtBeginSubsection[]
+{
+    \begin{frame}<beamer>
+        \frametitle{Outline}
+        \tableofcontents[currentsection,currentsubsection]
+    \end{frame}
+}
+
+% ---- ADD UDG LOGO TO THE TOP RIGHT CORNER ----
+\addtobeamertemplate{frametitle}{}{%
+    \begin{textblock*}{100mm}(.95\textwidth,-0.9cm)
+        \includegraphics[height=0.8cm]{imgs/udg.png}
+    \end{textblock*}
+}
+
+% ---- SLIDES ----
+\section{Examples}
+
+\begin{frame}{List Example}
+    \begin{itemize}
+        \item \textbf{Element 1:} Element 1 definitions 
+        \item \textbf{Element 2:} Element 2 definitions
+        \begin{itemize}
+            \item Sub-element 1
+            \item Sub-element 2
+        \end{itemize}
+        \item \textbf{Element 3:}: Element 3 definitions
+    \end{itemize}
+\end{frame}
+
+
+
+\begin{frame}{Table Example}
+    \begin{table}[]
+        \centering
+        \begin{tabular}{|>{\columncolor{blue!30}}l|>{\columncolor{blue!30}}c|>{\columncolor{blue!30}}c|}
+            \hline
+            \textbf{Description} & \textbf{G/I (Group/Individual)} & \textbf{Percentage} \\ \hline
+            \rowcolor{blue!10} LAB1: Robot Locomotion      & G & 8\%   \\ \hline
+            LAB2: Potential Functions   & G & 10\%  \\ \hline
+            \rowcolor{blue!10} LAB3: Graph Search          & G & 10\%  \\ \hline
+            LAB4: Sampling Algorithms   & G & 10\%  \\ \hline
+            \rowcolor{blue!10} LAB5: Reinforcement Learning & G & 12\%  \\ \hline
+            Mid-term Exam               & I & 0-20\% \\ \hline
+            \rowcolor{blue!10} Final Exam                  & I & 30-50\% \\ \hline
+        \end{tabular}
+    \end{table}
+\end{frame}
+
+
+\subsection{Columns}
+
+\begin{frame}{Two Column Example}
+    \begin{columns}
+        % First column: Explanation
+        \column{0.5\textwidth}
+        \begin{itemize}
+            \item \textbf{Element 1:}
+                  \begin{itemize}
+                      \item Sub element 1.1 description text.
+                      \item Sub element 1.2 description text.
+                  \end{itemize}
+            \item \textbf{Element 2:}
+                  \begin{itemize}
+                      \item Sub element 2.1 description text.
+                      \item Sub element 2.2 description text.
+                  \end{itemize}
+        \end{itemize}
+
+        % Second column: Image
+        \column{0.5\textwidth}
+        \begin{center}
+            \includegraphics[width=0.6\textwidth]{imgs/net1.png}\\
+            \vspace{0.3cm}
+            \textit{Figure: UDG Logo}
+        \end{center}
+    \end{columns}
+\end{frame}
+
+
+\begin{frame}{4 Columns and 1 href}
+    % Add table with 4 columns and one image in each one
+    \begin{columns}
+        \begin{column}{0.25\textwidth}
+            \centering
+            \includegraphics[width=0.9\textwidth]{imgs/net1.png}
+        \end{column}
+        \begin{column}{0.25\textwidth}
+            \centering
+            \includegraphics[width=0.9\textwidth]{imgs/net1.png}
+        \end{column}
+        \begin{column}{0.25\textwidth}
+            \centering
+            \includegraphics[width=0.9\textwidth]{imgs/net1.png}
+        \end{column}
+        \begin{column}{0.25\textwidth}
+            \centering
+            \includegraphics[width=0.9\textwidth]{imgs/net1.png}
+        \end{column}
+    \end{columns}
+    \vspace{0.5cm}
+    \centering
+    \href{https://youtube.com/shorts/3jRHLUc18R0}{\faYoutubePlay \hspace{0.1cm} BUG 0 Algorithm}
+\end{frame}
+
+\subsection{More Examples}
+
+\begin{frame}{Attach Example}
+    \begin{center}
+        % Clicking the image prompts the attachment download (not "run", but embedded file reference)
+        \attachfile[description={Click to open/download GIF}, mimetype=image/gif, icon=Paperclip]{imgs/lunarlander.gif}
+        \vspace{0.3cm}       
+        \textit{The animation is attached to this slide (paperclip icon or attachments tab).}
+    \end{center}
+\end{frame}
+
+\begin{frame}{Algorithm Example}
+    \begin{algorithm}[H]
+        \caption{Monte Carlo Policy Learning \texorpdfstring{$\pi$}{pi}}
+        \begin{algorithmic}[1]
+            \small
+            \STATE Initialize $\pi$ and $Q$ arbitrarily
+            \REPEAT
+            \STATE Generate an episode $(s_0, a_0, r_1, s_1, a_1, \dots, s_T)$ following \textbf{$\epsilon$-greedy strategy} on $\pi$
+            \STATE $R \leftarrow 0$
+            \FOR{each step $t = T-1, T-2, \dots, 0$}
+            \STATE $R \leftarrow r_{t+1} + \gamma R$
+            \IF{$(s_t, a_t)$ is not in $(s_0, a_0), (s_1, a_1), \dots, (s_{t-1}, a_{t-1})$} %\hfill \textit{// First visit}
+            \STATE $Q(s_t, a_t) \leftarrow Q(s_t, a_t) + \alpha (R - Q(s_t, a_t))$
+            \ENDIF
+            \ENDFOR
+            \FOR{each $s$ in the episode}
+            \STATE $\pi(s) \leftarrow \arg \max_{a \in A} Q(s, a)$ ~ \textit{// ties randomly broken}
+            \ENDFOR
+            \UNTIL{convergence}
+        \end{algorithmic}
+    \end{algorithm}
+\end{frame}
+
+\section{Miscellaneous}
+\begin{frame}{Tikz example}
+
+    \begin{tikzpicture}[overlay, remember picture, shift={(current page.center)}, >=latex, line width=1pt]
+        \node[draw, rectangle, fill=lightblue] (agent) at (0,1.5) {Agent};
+        \node[draw, rectangle, fill=lightblue] (world) at (0,-1.5) {World};
+        \draw[->] (agent.east) -| ++(2,0) node[above] {Action\ $a_t$}|- (world.east);
+        \draw[->] (world.west) -| ++(-2,0) node[below] {State\ $s_{t+1}$}|- (agent.west);
+        \draw[->] (world) -- node[right] {Reward\ $r_{t+1}$} (agent);
+    \end{tikzpicture}
+\end{frame}
+
+\begin{frame}{FontAwsome Icons Example}
+    \begin{itemize}
+        \item \faHome \hspace{0.2cm} Home
+        \item \faInfoCircle \hspace{0.2cm} Information
+        \item \faEnvelope \hspace{0.2cm} Contact
+        \item \faGithub \hspace{0.2cm} GitHub
+        \item \faYoutubePlay \hspace{0.2cm} YouTube
+        \item \faFileTextO \hspace{0.2cm} Document
+        \item \faPaperclip \hspace{0.2cm} Attachment
+        \item \faWikipediaW \hspace{0.2cm} Wikipedia
+    \end{itemize}
+\end{frame}
+
+\end{document}
